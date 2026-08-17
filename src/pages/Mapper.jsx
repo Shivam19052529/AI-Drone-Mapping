@@ -14,7 +14,7 @@ import {
   FaUpload,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
-
+const API_BASE_URL = "https://ai-drone-mapping-backend.onrender.com";
 const sidebarItems = [
   {
     name: "Dashboard",
@@ -195,7 +195,7 @@ const handleDownloadDetectionImage = () => {
   if (!orthophotoUrl) return;
 
   const link = document.createElement("a");
-  link.href = "http://127.0.0.1:8000/api/detection-result";
+  link.href = "https://ai-drone-mapping-backend.onrender.com/api/detection-result";
   link.download = "detected-map.jpg";
   document.body.appendChild(link);
   link.click();
@@ -241,7 +241,7 @@ const handleUploadComplete = async (files) => {
       formData.append("files", file);
     });
 
-    const response = await fetch("http://127.0.0.1:8000/api/upload", {
+    const response = await fetch("https://ai-drone-mapping-backend.onrender.com/api/upload", {
       method: "POST",
       body: formData,
     });
@@ -255,7 +255,7 @@ const handleUploadComplete = async (files) => {
     setProjectImages(files);
     setIsUploadOpen(false);
     setSelectedFiles([]);
-    setBaseImageUrl(`http://127.0.0.1:8000/api/current-image?t=${Date.now()}`);
+    setBaseImageUrl(`https://ai-drone-mapping-backend.onrender.com/api/current-image?t=${Date.now()}`);
 
     alert(`${data.image_count} images successfully uploaded.`);
   } catch (error) {
@@ -276,8 +276,8 @@ const handleRunDetection = async () => {
     const gsdValue = parseFloat(gsdInput);
     const detectionUrl =
       gsdInput !== "" && !Number.isNaN(gsdValue) && gsdValue > 0
-        ? `http://127.0.0.1:8000/api/run-detection?gsd_meters_per_pixel=${gsdValue}`
-        : "http://127.0.0.1:8000/api/run-detection";
+        ? `https://ai-drone-mapping-backend.onrender.com/api/run-detection?gsd_meters_per_pixel=${gsdValue}`
+        : "https://ai-drone-mapping-backend.onrender.com/api/run-detection";
 
     const response = await fetch(detectionUrl, {
       method: "POST",
@@ -292,13 +292,13 @@ const handleRunDetection = async () => {
     const timestamp = Date.now();
 
     setOrthophotoUrl(
-      `http://127.0.0.1:8000/api/detection-result?t=${timestamp}`
+      `https://ai-drone-mapping-backend.onrender.com/api/detection-result?t=${timestamp}`
     );
     setLayerUrls({
-      building: `http://127.0.0.1:8000/api/detection-layer/building?t=${timestamp}`,
-      road: `http://127.0.0.1:8000/api/detection-layer/road?t=${timestamp}`,
-      vegetation: `http://127.0.0.1:8000/api/detection-layer/vegetation?t=${timestamp}`,
-      water: `http://127.0.0.1:8000/api/detection-layer/water?t=${timestamp}`,
+      building: `https://ai-drone-mapping-backend.onrender.com/api/detection-layer/building?t=${timestamp}`,
+      road: `https://ai-drone-mapping-backend.onrender.com/api/detection-layer/road?t=${timestamp}`,
+      vegetation: `https://ai-drone-mapping-backend.onrender.com/api/detection-layer/vegetation?t=${timestamp}`,
+      water: `https://ai-drone-mapping-backend.onrender.com/api/detection-layer/water?t=${timestamp}`,
     });
     setAiStats(data.statistics);
 
@@ -322,7 +322,7 @@ const handleGenerateGisLayers = async () => {
     setIsGeneratingLayers(true);
 
     const response = await fetch(
-      "http://127.0.0.1:8000/api/generate-gis-layers",
+      "https://ai-drone-mapping-backend.onrender.com/api/generate-gis-layers",
       {
         method: "POST",
       },
@@ -346,7 +346,7 @@ const handleGenerateGisLayers = async () => {
 
 const handleDownloadGeoJson = () => {
   const link = document.createElement("a");
-  link.href = "http://127.0.0.1:8000/api/gis-layers/all";
+  link.href = "https://ai-drone-mapping-backend.onrender.com/api/gis-layers/all";
   link.download = "all-layers.geojson";
   document.body.appendChild(link);
   link.click();
