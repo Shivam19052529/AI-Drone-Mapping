@@ -1,0 +1,21 @@
+# Core API
+fastapi==0.141.1
+uvicorn==0.52.1
+python-multipart==0.0.32
+
+# Image processing
+opencv-python==5.0.0.93
+numpy==2.5.1
+pillow==12.3.0
+scikit-image==0.26.0
+
+# GIS vectorization (raster masks -> GeoJSON)
+shapely==2.1.2
+
+# AI segmentation (FastSAM instance masks + heuristic classification)
+# torch/torchvision must be installed from the CPU wheel index, e.g.:
+#   pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.13.0
+torchvision==0.28.0
+ultralytics==8.4.120
+# FastSAM-s.pt weights auto-download to backend/models/ on first run.
