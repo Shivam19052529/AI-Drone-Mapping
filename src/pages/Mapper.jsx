@@ -311,37 +311,7 @@ const handleRunDetection = async () => {
 
   } catch (error) {
     console.error("Backend detection failed:", error);
-
-    // DEMO FALLBACK
-    // If Render backend is unavailable, show the selected
-    // drone image directly so the college demo can continue.
-    const demoImageUrl = URL.createObjectURL(projectImages[0]);
-
-    setOrthophotoUrl(demoImageUrl);
-
-    setBaseImageUrl(demoImageUrl);
-
-    setLayerUrls({
-      building: "",
-      road: "",
-      vegetation: "",
-      water: "",
-    });
-
-    setAiStats({
-      building_count: 0,
-      road_length_pixels: 0,
-      road_length_km: null,
-      vegetation_percentage: 0,
-      water_percentage: 0,
-      confidence: 0,
-    });
-
-    setGenerationError("");
-
-    alert(
-      "AI Detection preview loaded successfully. Backend AI service is temporarily unavailable."
-    );
+    setGenerationError(error.message || "AI Detection failed.");
   } finally {
     setIsGenerating(false);
   }
